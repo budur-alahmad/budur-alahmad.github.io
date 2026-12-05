@@ -9,7 +9,7 @@
 <meta name="theme-color" content="#0e1828">
 <meta property="og:title" content="بدور آل أحمد | وكيل أعمال قانوني · Legal Business Agent">
 <meta property="og:locale" content="ar_SA"><meta property="og:locale:alternate" content="en_US">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230e1828'/%3E%3Ctext x='32' y='45' font-family='Georgia,serif' font-size='38' text-anchor='middle' fill='%23c9a55c'%3EB%3C/text%3E%3C/svg%3E">
+<link rel="icon" type="image/png" href="assets/icon-32.png"><link rel="apple-touch-icon" href="assets/icon-180.png">
 <link rel="preload" href="fonts/thmanyah-serif-display-Medium.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/thmanyah-serif-text-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <style>
@@ -56,7 +56,7 @@ html[lang=en] body{font-size:17px;line-height:1.7}html[lang=en] h1,html[lang=en]
 .hdr{position:fixed;inset:0 0 auto;z-index:50;color:#ece6da;transition:background .35s,box-shadow .35s}
 .hdr .in{max-width:1300px;margin-inline:auto;display:flex;align-items:center;gap:26px;height:82px;padding-inline:max(5vw,20px);transition:height .35s}
 .hdr.solid{background:rgba(14,24,40,.94);box-shadow:0 1px 0 var(--lined)}.hdr.solid .in{height:68px}
-.wm{display:flex;flex-direction:column;line-height:1.1;flex:none}
+.wm{display:flex;flex-direction:column;line-height:1.1;flex:none}.wmk{flex:none}
 .wm b{font:500 23px/1.1 var(--ser);color:#fff}.wm small{font:400 11.5px/1.4 var(--ui);color:var(--gold);letter-spacing:.08em;margin-top:3px}
 .nav{display:flex;gap:26px;margin-inline-start:auto;font:400 15px var(--ui);white-space:nowrap}
 .nav a{position:relative;padding:6px 0;color:#cdd2da}.nav a:hover{color:#fff}
@@ -218,6 +218,29 @@ form.sent .ok{display:block}form.sent>*:not(.ok){display:none}
 footer{background:#0a121f;color:#8e96a3;padding:44px max(5vw,20px) 30px;font:400 14px/1.7 var(--ui)}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:18px;align-items:center}
 footer .wm b{font-size:20px}
+
+/* emblems */
+.hd{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(24px,4vw,64px);align-items:center}
+.emb{position:relative;width:clamp(150px,15vw,220px);justify-self:end}
+.emb img{width:100%;height:auto;animation:float 7s ease-in-out infinite;will-change:transform}
+.emb::before{content:"";position:absolute;inset:8%;border-radius:50%;background:radial-gradient(closest-side,rgba(201,165,92,.22),transparent);filter:blur(6px);z-index:-1}
+.navy .emb img{filter:drop-shadow(0 16px 28px rgba(0,0,0,.45))}
+@keyframes float{50%{transform:translateY(-10px)}}
+.emb{transition:transform .25s linear}
+.crest{width:64px;height:auto;margin-bottom:14px;filter:drop-shadow(0 6px 14px rgba(0,0,0,.4))}
+.wmk{display:flex;align-items:center;gap:12px}.wmk img{width:38px;height:auto;flex:none}
+.svc.feat{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:center;padding:36px clamp(24px,3vw,44px)}
+.svc.feat.alt{grid-template-columns:minmax(0,1fr) auto}.svc.feat.alt .fi{order:2}
+.svc.feat .fi{width:clamp(110px,11vw,160px);height:auto;filter:drop-shadow(0 14px 26px rgba(0,0,0,.45));transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.svc.feat:hover .fi{transform:translateY(-6px) scale(1.04)}
+.svc.feat h3{font-size:clamp(21px,2vw,25px)}.svc.feat p{font-size:16px;max-width:62ch}
+.svc.feat ul{list-style:none;padding:0;margin:12px 0 0;display:flex;flex-wrap:wrap;gap:8px}
+.svc.feat li{font:400 13.5px var(--ui);color:var(--gold2);border:1px solid var(--lined);padding:4px 12px;border-radius:20px}
+.pk-art{width:min(300px,70%);margin-top:34px}
+.ct-art{width:min(230px,60%);margin:26px 0 4px}
+@media(max-width:860px){.hd{grid-template-columns:minmax(0,1fr)}.emb{order:-1;justify-self:start;width:120px}.pk-art{margin-inline:auto}}
+@media(max-width:600px){.svc.feat,.svc.feat.alt{grid-template-columns:minmax(0,1fr)}.svc.feat .fi,.svc.feat.alt .fi{order:-1;width:110px}}
+@media(prefers-reduced-motion:reduce){.emb img{animation:none}}
 /* pre-launch */
 .pl-btn{position:fixed;bottom:20px;inset-inline-start:20px;z-index:70;display:flex;align-items:center;gap:10px;min-height:46px;padding:0 16px;background:#fff;color:var(--ink);border:0;border-radius:30px;box-shadow:0 10px 30px rgba(0,0,0,.25);font:500 14px var(--ui);cursor:pointer}
 .pl-btn i{font-style:normal;background:var(--gold3);color:#fff;border-radius:20px;padding:1px 9px;font-size:13px}
@@ -237,7 +260,7 @@ html[dir=rtl] .pl{--off:102%}
 .pl .it input:checked~div{opacity:.45;text-decoration:line-through}
 .pl-x{position:absolute;top:16px;inset-inline-end:16px;width:44px;height:44px;border:1px solid var(--line);background:none;font-size:22px;cursor:pointer}
 .rv{opacity:0;transform:translateY(26px);transition:opacity .9s,transform .9s cubic-bezier(.2,.7,.2,1)}.rv.in{opacity:1;transform:none}
-@media(max-width:1180px){.nav,.hdr .btn.top{display:none}.burger{display:block}.hdr .in{gap:12px}.wm{margin-inline-end:auto}}
+@media(max-width:1180px){.nav,.hdr .btn.top{display:none}.burger{display:block}.hdr .in{gap:12px}.wmk{margin-inline-end:auto}}
 @media(max-width:980px){.svcs{grid-template-columns:repeat(2,minmax(0,1fr))}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.steps::before,.steps .bar{display:none}.aud{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:860px){
  .hero{padding-top:104px;min-height:auto}.hero .wrap,.dg,.pkg,.about,.ct{grid-template-columns:minmax(0,1fr)}
@@ -260,7 +283,7 @@ html[dir=rtl] .pl{--off:102%}
 </head>
 <body>
 <header class="hdr" id="hdr"><div class="in">
- <a href="#top" class="wm" aria-label="بدور آل أحمد"><b data-i="name">بدور آل أحمد</b><small>LEGAL BUSINESS AGENT · وكيل أعمال قانوني</small></a>
+ <a href="#top" class="wmk" aria-label="بدور آل أحمد"><img src="assets/em-scale.webp" alt="" width="640" height="640"><span class="wm"><b data-i="name">بدور آل أحمد</b><small>LEGAL BUSINESS AGENT · وكيل أعمال قانوني</small></span></a>
  <nav class="nav"><a href="#problem" data-i="n1">لماذا وكيل واحد</a><a href="#services" data-i="n2">ماذا أدير لك</a><a href="#how" data-i="n3">كيف أعمل</a><a href="#package" data-i="n4">الباقات</a><a href="#about" data-i="n5">عن بدور</a></nav>
  <button class="lang" id="lang" aria-label="English">EN</button>
  <a href="#contact" class="btn btn-g top" data-i="cta1">اطلب جلسة تعارف</a>
@@ -276,6 +299,7 @@ html[dir=rtl] .pl{--off:102%}
 <section class="hero">
  <div class="wrap">
   <div>
+   <img class="crest up" src="assets/em-scale.webp" alt="" width="640" height="640" style="animation-delay:.05s">
    <div class="kick up" style="animation-delay:.1s" data-i="hk">وكيل أعمال قانوني لأصحاب الشركات</div>
    <h1 class="up" style="animation-delay:.25s" data-i="h1">وكيلٌ واح<span class="k">ـــ</span>د،<br><em>لكل شؤونك القانونية</em></h1>
    <p class="lead up" style="animation-delay:.45s" data-i="hl">بدل أن تتعاقد مع أكثر من مكتب، ولكل قضية محامٍ، أتولّى إدارة ملفاتك القانونية وتعاملاتك التجارية نيابةً عنك: أنسّق مع المحامين والجهات، وأستبق المخاطر قبل وقوعها، وأمثّلك في اجتماعاتك، لتتفرغ أنت لقيادة أعمالك.</p>
@@ -298,7 +322,7 @@ html[dir=rtl] .pl{--off:102%}
 </section>
 
 <section class="band" id="problem"><div class="wrap">
- <div class="rv"><div class="kick" data-i="pk">المشكلة</div><h2 data-i="ph">تعدّد المحامين لا يعني حماية أكبر</h2><p class="lead" data-i="pl">كلما كبرت أعمالك تعددت عقودك ومكاتبك ومحاموك، وصار عليك أنت أن تربط بينهم جميعًا.</p></div>
+ <div class="hd rv"><div><div class="kick" data-i="pk">المشكلة</div><h2 data-i="ph">تعدّد المحامين لا يعني حماية أكبر</h2><p class="lead" data-i="pl">كلما كبرت أعمالك تعددت عقودك ومكاتبك ومحاموك، وصار عليك أنت أن تربط بينهم جميعًا.</p></div><div class="emb"><img id="compass" src="assets/em-compass.webp" alt="" width="640" height="640" loading="lazy"></div></div>
  <div class="pains" id="pains"></div>
  <div class="dg rv">
   <div><h3 data-i="dh">من شبكة متشابكة، إلى خط واحد</h3><p data-i="dp">اليوم: أنت في المنتصف، تتواصل مع كل جهة بنفسك. مع وكيل أعمالك القانوني: قناة واحدة تتولى الباقي، وترفع لك ما يحتاج قرارك فقط.</p>
@@ -308,7 +332,7 @@ html[dir=rtl] .pl{--off:102%}
 </div></section>
 
 <section class="band navy" id="services"><div class="wrap">
- <div class="rv"><div class="kick" data-i="sk">ماذا أدير لك</div><h2 data-i="sh">كل ما يخص شؤونك القانونية، في يدٍ واحدة</h2><p class="lead" data-i="sl">أدير ملفاتك وأتابعها بنفسي، وأستعين بالمختصين حين يلزم، وأبقى أنا المسؤولة أمامك عن النتيجة الكاملة.</p></div>
+ <div class="hd rv"><div><div class="kick" data-i="sk">ماذا أدير لك</div><h2 data-i="sh">كل ما يخص شؤونك القانونية، في يدٍ واحدة</h2><p class="lead" data-i="sl">أدير ملفاتك وأتابعها بنفسي، وأستعين بالمختصين حين يلزم، وأبقى أنا المسؤولة أمامك عن النتيجة الكاملة.</p></div><div class="emb"><img src="assets/em-shield.webp" alt="" width="640" height="640" loading="lazy"></div></div>
  <div class="svcs rv" id="svcs"></div>
 </div></section>
 
@@ -318,14 +342,14 @@ html[dir=rtl] .pl{--off:102%}
 </div></section>
 
 <section class="band" id="how"><div class="wrap">
- <div class="rv"><div class="kick" data-i="hwk">كيف أعمل</div><h2 data-i="hwh">أربع خطوات، ثم تطمئن</h2></div>
+ <div class="hd rv"><div><div class="kick" data-i="hwk">كيف أعمل</div><h2 data-i="hwh">أربع خطوات، ثم تطمئن</h2></div><div class="emb" style="width:clamp(130px,12vw,180px)"><img id="hourglass" src="assets/em-hourglass.webp" alt="" width="640" height="640" loading="lazy"></div></div>
  <div class="steps" id="steps"><span class="bar" id="sbar"></span></div>
  <div class="sub rv" style="margin-top:72px" data-i="ak">لمن هذه الخدمة؟</div>
  <div class="aud rv" id="aud"></div>
 </div></section>
 
 <section class="band navy" id="package"><div class="wrap pkg">
- <div class="rv"><div class="kick" data-i="pkk">الباقات</div><h2 data-i="pkh">استثمار في هدوء بالك</h2><p class="lead" data-i="pkl">تُصمَّم كل باقة بحسب حجم أعمالك وعدد شركاتك وطبيعة ملفاتك، ويُتفق على نطاقها كتابيًا قبل البدء، دون أي مفاجآت.</p></div>
+ <div class="rv"><div class="kick" data-i="pkk">الباقات</div><h2 data-i="pkh">استثمار في هدوء بالك</h2><p class="lead" data-i="pkl">تُصمَّم كل باقة بحسب حجم أعمالك وعدد شركاتك وطبيعة ملفاتك، ويُتفق على نطاقها كتابيًا قبل البدء، دون أي مفاجآت.</p><div class="emb pk-art"><img src="assets/em-seal.webp" alt="" width="640" height="640" loading="lazy"></div></div>
  <div class="card rv">
   <small data-i="cs">باقة وكيل الأعمال القانوني</small><h3 data-i="ct">إدارة قانونية متكاملة لأعمالك</h3>
   <div class="amt"><span data-i="from">الباقات تبدأ من</span><span class="price"><bdi>10,000</bdi><i class="sar" role="img" aria-label="ريال سعودي"></i></span></div>
@@ -339,7 +363,7 @@ html[dir=rtl] .pl{--off:102%}
 <section class="band" id="about"><div class="wrap about">
  <div class="bio-img rv"><img src="assets/portrait.webp" alt="" loading="lazy" width="1196" height="1196"></div>
  <div class="rv">
-  <div class="kick" data-i="abk">عن بدور</div><h2 data-i="abh">محامية تفهم لغة الأعمال</h2>
+  <div class="hd"><div><div class="kick" data-i="abk">عن بدور</div><h2 data-i="abh">محامية تفهم لغة الأعمال</h2></div><div class="emb" style="width:clamp(100px,9vw,140px)"><img src="assets/em-column.webp" alt="" width="640" height="640" loading="lazy"></div></div>
   <div class="bio" style="margin-top:22px">
    <p data-i="b1">بدور آل أحمد، محامية مرخّصة من وزارة العدل، تجمع بين الممارسة القانونية والحوكمة المؤسسية وإدارة الشؤون التجارية، بخبرة مهنية تمتد لنحو ثماني سنوات في المجالات القانونية والتجارية والاستشارية.</p>
    <p data-i="b2">عملت في إعداد المذكرات والترافع في القضايا التجارية والعمالية والعقارية، وفي تأسيس الشركات ودمجها، وفي إعداد اللوائح والسياسات ومصفوفات الصلاحيات، ومتابعة متطلبات الإفصاح لدى هيئة السوق المالية. وهي اليوم الشريكة المؤسِّسة والرئيسة التنفيذية لشركة LexGov للمحاماة والاستشارات القانونية.</p>
@@ -354,6 +378,7 @@ html[dir=rtl] .pl{--off:102%}
 
 <section class="band navy" id="contact"><div class="wrap ct">
  <div class="rv">
+  <div class="emb ct-art"><img src="assets/em-book.webp" alt="" width="640" height="640" loading="lazy"></div>
   <div class="kick" data-i="tk">تواصل</div><h2 data-i="th">لنبدأ بجلسة تعارف</h2>
   <p class="lead" data-i="tl2">أخبرني عن أعمالك وما يشغلك قانونيًا، وسأتواصل معك لتحديد موعد جلسة تعارف نفهم فيها احتياجك ونقترح الباقة المناسبة. كل ما تشاركه محاط بسرية تامة.</p>
   <div class="dir">
@@ -376,7 +401,7 @@ html[dir=rtl] .pl{--off:102%}
  </form>
 </div></section>
 </main>
-<footer><div class="wrap"><a href="#top" class="wm"><b data-i="name">بدور آل أحمد</b><small>LEGAL BUSINESS AGENT · وكيل أعمال قانوني</small></a><span data-i="foot">محامية مرخّصة من وزارة العدل · ترخيص رقم <bdi>462363</bdi> · الرياض</span><span>© <span id="yr"></span></span></div></footer>
+<footer><div class="wrap"><a href="#top" class="wmk"><img src="assets/em-scale.webp" alt="" width="640" height="640" loading="lazy"><span class="wm"><b data-i="name">بدور آل أحمد</b><small>LEGAL BUSINESS AGENT · وكيل أعمال قانوني</small></span></a><span data-i="foot">محامية مرخّصة من وزارة العدل · ترخيص رقم <bdi>462363</bdi> · الرياض</span><span>© <span id="yr"></span></span></div></footer>
 
 <button class="pl-btn" id="plBtn" aria-label="قائمة ما قبل الإطلاق"><span data-i="plb">قبل الإطلاق</span> <i id="plCount">0</i></button>
 <aside class="pl" id="pl" aria-label="قائمة ما قبل الإطلاق" data-lenis-prevent>
@@ -411,16 +436,14 @@ const D={
  pains:[['متعاقد مع أكثر من مكتب','Several firms on retainer','لكل قضية محامٍ، ولكل عقد مكتب، ولا أحد يرى الصورة كاملة.','A lawyer per case, a firm per contract, and no one sees the whole picture.'],
   ['التواصل يستنزف وقتك','Coordination eats your time','تشرح الموضوع نفسه مرات، وتتابع بنفسك بين الأطراف والجهات.','You repeat the same story and chase every party and authority yourself.'],
   ['المخاطر تُكتشف متأخرة','Risks surface too late','غالبًا لا يُلتفت للخلل إلا بعد أن يصبح نزاعًا مكلفًا.','Gaps are usually noticed only once they become costly disputes.']],
- svcs:[['meet','أمثّلك وأحضر اجتماعاتك','I represent you in your meetings','أحضر الاجتماعات والمفاوضات نيابةً عنك أو إلى جانبك، وأحمي موقفك القانوني في كل قرار.','I attend meetings and negotiations on your behalf or beside you, protecting your legal position in every decision.',1],
+ svcs:[['briefcase','التمثيل وحضور الاجتماعات والعلاقات المؤسسية','Representation, meetings & institutional relations','أحضر اجتماعاتك ومفاوضاتك نيابةً عنك أو إلى جانبك، وأمثّلك أمام الجهات المختصة، وأدير علاقتك القانونية مع الجهات الحكومية والخاصة، لأحمي موقفك في كل قرار.','I attend your meetings and negotiations for you or beside you, represent you before the competent bodies, and manage your legal relationships with public and private institutions, protecting your position in every decision.',['حضور الاجتماعات','Meeting attendance','التفاوض','Negotiation','التمثيل أمام الجهات','Representation','العلاقات المؤسسية','Institutional relations']],
   ['brief','إدارة الشؤون القانونية والتجارية','Legal & business affairs management','قناة واحدة تدير كل ملفاتك وتتابعها وتنسّق بين الأطراف.','One channel that runs, tracks and coordinates all your files.'],
   ['doc','صياغة ومراجعة العقود','Contract drafting & review','صياغة العقود والاتفاقيات ومراجعتها والتفاوض على بنودها.','Drafting, reviewing and negotiating your contracts and agreements.'],
-  ['hand','التمثيل القانوني وإدارة المصالح','Representation & interests','تمثيلك أمام الجهات المختصة ومتابعة مصالحك بشكل مستمر.','Representing you before the competent bodies and guarding your interests.'],
   ['scale','إدارة النزاعات والتحكيم والوساطة','Disputes, arbitration & mediation','إدارة المطالبات والنزاعات، وتنسيق التقاضي أو التسوية الودية.','Managing claims and disputes, coordinating litigation or settlement.'],
+  ['towers','تأسيس الشركات وإعادة الهيكلة والاستثمار','Company formation, restructuring & investment','أرافقك خطوة بخطوة في تأسيس شركاتك وهيكلتها ودمجها، وأدعمك قانونيًا في صفقاتك وشراكاتك وتوسعك داخل المملكة وخارجها.','Step by step through forming, structuring and merging your companies, with legal support for your deals, partnerships and expansion.',['تأسيس الشركات','Company formation','إعادة الهيكلة والدمج','Restructuring & mergers','الصفقات والشراكات','Deals & partnerships','التوسع والاستثمار','Expansion & investment']],
   ['shield','الحوكمة والامتثال وإدارة المخاطر','Governance, compliance & risk','لوائح وسياسات ومصفوفات صلاحيات تستبق المخاطر قبل وقوعها.','Bylaws, policies and authority matrices that prevent risk before it happens.'],
-  ['build','تأسيس الشركات وإعادة الهيكلة','Company formation & restructuring','خطوة بخطوة في تأسيس شركاتك وهيكلتها ودمجها.','Step by step through forming, structuring and merging your companies.'],
-  ['chart','الدعم القانوني للتوسع والاستثمار','Legal support for growth & investment','مرافقة قانونية لصفقاتك وشراكاتك وتوسعك.','Legal guidance through your deals, partnerships and expansion.'],
-  ['gov','العلاقات المؤسسية والحكومية','Institutional & government relations','إدارة علاقتك القانونية مع الجهات الحكومية والخاصة.','Managing your legal relationships with public and private bodies.'],
-  ['folder','متابعة الإجراءات لدى الجهات','Procedures with authorities','متابعة معاملاتك وإجراءاتك حتى إنجازها.','Following your transactions and procedures through to completion.']],
+  ['folder','متابعة الإجراءات والرخص لدى الجهات','Procedures & licences with authorities','متابعة معاملاتك وإجراءاتك واستخراج الرخص حتى إنجازها.','Following your transactions and licences through to completion.'],
+  ['chart','الأتمتة القانونية والحوكمية','Legal & governance automation','أنظمة تذكير وأرشفة وتقارير تجعل شؤونك القانونية منظمة ومتاحة دائمًا.','Reminders, archiving and reporting that keep your legal affairs organised and at hand.']],
  cmp:[['','','مكاتب متعددة','Multiple firms','وكيل أعمال قانوني واحد','One legal business agent'],
   ['نقطة التواصل','Point of contact','عدة محامين وجهات','Many lawyers and parties','شخص واحد مسؤول أمامك','One person accountable to you'],
   ['الصورة الكاملة','The whole picture','موزعة بين الملفات','Split across files','في يد واحدة','In one pair of hands'],
@@ -476,7 +499,7 @@ const AR={};
 // ---------- render ----------
 const render=()=>{
  $('#pains').innerHTML=D.pains.map((p,i)=>`<div class="pain rv in"><i>0${i+1}</i><h3>${T(p[0],p[1])}</h3><p>${T(p[2],p[3])}</p></div>`).join('');
- $('#svcs').innerHTML=D.svcs.map(s=>`<div class="svc${s[5]?' feat':''}">${svg(s[0])}<div><h3>${T(s[1],s[2])}</h3><p>${T(s[3],s[4])}</p></div></div>`).join('');
+ let fc=0;$('#svcs').innerHTML=D.svcs.map(s=>s[5]?`<div class="svc feat${fc++%2?' alt':''}"><img class="fi" src="assets/em-${s[0]}.webp" alt="" width="640" height="640" loading="lazy"><div><h3>${T(s[1],s[2])}</h3><p>${T(s[3],s[4])}</p><ul>${[0,2,4,6].map(i=>`<li>${T(s[5][i],s[5][i+1])}</li>`).join('')}</ul></div></div>`:`<div class="svc">${svg(s[0])}<div><h3>${T(s[1],s[2])}</h3><p>${T(s[3],s[4])}</p></div></div>`).join('');
  $('#cmp').innerHTML=D.cmp.map((r,i)=>`<div class="row"><div>${T(r[0],r[1])}</div><div${i?' class="x"':''}>${T(r[2],r[3])}</div><div${i?' class="v"':''}>${T(r[4],r[5])}</div></div>`).join('');
  $('#steps').innerHTML='<span class="bar" id="sbar"></span>'+D.steps.map((s,i)=>`<div class="st rv in"><i>${T('أبجد'[i],i+1)}</i><h3>${T(s[0],s[1])}</h3><p>${T(s[2],s[3])}</p></div>`).join('');
  $('#aud').innerHTML=D.aud.map(a=>`<div><b>${T(a[0],a[1])}</b><span>${T(a[2],a[3])}</span></div>`).join('');
@@ -531,7 +554,10 @@ document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');i
 const hdr=$('#hdr');
 const onS=()=>{hdr.classList.toggle('solid',scrollY>30);const s=$('#steps'),r=s.getBoundingClientRect(),p=Math.max(0,Math.min(1,(innerHeight*.8-r.top)/(r.height+innerHeight*.2)));const b=$('#sbar');if(b)b.style.setProperty('--p',p.toFixed(3));
  $$('.st').forEach((st,i,all)=>st.classList.toggle('on',innerWidth<=980?st.getBoundingClientRect().top<innerHeight*.72:p>=i/(all.length-1||1)-.02))};
-addEventListener('scroll',onS,{passive:true});onS();
+const cp=$('#compass'),hg=$('#hourglass');
+const onE=()=>{if(RM)return;for(const [el,f] of [[cp,r=>`rotate(${((r.top+r.height/2)/innerHeight-.5)*-50}deg)`],[hg,r=>`rotate(${Math.max(0,Math.min(1,(innerHeight*.75-r.top)/(innerHeight*.6)))*180}deg)`]]){if(!el)continue;const r=el.getBoundingClientRect();if(r.bottom<-50||r.top>innerHeight+50)continue;el.parentElement.style.transform=f(r)}};
+addEventListener('scroll',()=>requestAnimationFrame(onE),{passive:true});
+addEventListener('scroll',onS,{passive:true});onS();onE();
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12,rootMargin:'0px 0px -40px'});
 $$('.rv').forEach(el=>io.observe(el));
 // ---------- form ----------
@@ -550,6 +576,7 @@ const CL=[['المحتوى والبيانات',[
   ['البريد المهني المعتمد',''],
   ['شعار حرف B مع الميزان بصيغة SVG','الموقع الآن بشعار نصي مؤقت.'],
   ['صورة شخصية عالية الدقة','الحالية منخفضة الدقة.'],
+  ['رسمة الختم في قسم الباقات تحمل حرف M','لا يطابق اسمها. يُعاد توليدها بحرف B أو بنقش دون حروف.'],
   ['مراجعة النسخة الإنجليزية',''] ]],
  ['صحة الادعاءات (القاعدة 38)',[
   ['«الإشراف على التعاملات المالية»: لا يُكتب إدارة أموال أو نصح استثماري','هذه أنشطة مرخّصة من هيئة السوق المالية أو البنك المركزي. الموقع يذكر الجانب القانوني فقط.','r'],
