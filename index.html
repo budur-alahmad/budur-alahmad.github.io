@@ -348,6 +348,26 @@ html[dir=rtl] .qc:hover .ar{transform:rotate(45deg)}
 @media(max-width:980px){.qgr{grid-template-columns:repeat(2,minmax(0,1fr))}.qc.w2{grid-column:1/-1}}
 @media(max-width:560px){.qgr{gap:10px}.qc{min-height:176px;padding:16px 15px 14px}.qc .sg{font-size:38px}.qc .sg.tx{font-size:25px}.qc .sg small{font-size:12.5px}.qc h3{font-size:16.5px;padding-top:16px}.qc p{font-size:13px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.qc .ar{top:14px;width:26px;height:26px}.qc .mk{width:100px;inset-inline-end:-22px;bottom:-24px}.qc .sg svg{width:36px;height:36px}.qc .sg{padding-inline-end:30px}.qc.dk:not(.w2) .sg{font-size:25px;padding-top:4px;padding-inline-end:36px}}
 @media(hover:none){.qc:hover{transform:none;box-shadow:none}}
+
+/* read-more folds */
+.fold{display:grid;grid-template-rows:0fr;transition:grid-template-rows .7s cubic-bezier(.2,.7,.2,1)}
+.fold>.fin{overflow:hidden;min-height:0;opacity:0;transition:opacity .5s .1s}
+.x .fold{grid-template-rows:1fr}.x .fold>.fin{opacity:1}
+.more{display:inline-flex;align-items:center;gap:10px;margin-top:28px;min-height:46px;padding:0 22px;border:1px solid var(--gold);background:none;color:inherit;font:500 15px var(--ui);border-radius:2px;cursor:pointer;transition:background .3s,color .3s}
+.more:hover{background:var(--gold);color:var(--navy)}
+.more svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;transition:transform .45s}
+.more .c,.x .more .o{display:none}.x .more .c{display:inline}
+.x .more svg{transform:rotate(180deg)}
+.navy .more{color:var(--gold2)}.navy .more:hover{color:var(--navy)}
+.cpt:not(.x) .svc p,.cpt:not(.x) .svc ul,.cpt:not(.x) .st p{display:none}
+.cpt:not(.x) .svc{padding-block:24px}.cpt:not(.x) .svc.feat{padding-block:26px}
+.cpt:not(.x) .svc.feat .fi{width:clamp(80px,8vw,110px)}
+.card .more{margin:6px 0 18px}
+.about .more{margin-top:18px}
+#compare .more{margin-top:24px}
+#compare.x{padding-bottom:0}
+@media(max-width:600px){.more{width:100%;justify-content:center}.cpt:not(.x) .svc{padding:18px 20px;flex-direction:row;align-items:center;gap:14px}.cpt:not(.x) .svc svg{width:30px;height:30px;flex:none}.cpt:not(.x) .svc h3{font-size:17px}}
+@media(prefers-reduced-motion:reduce){.fold,.fold>.fin{transition:none}}
 </style>
 </head>
 <body>
@@ -406,29 +426,37 @@ html[dir=rtl] .qc:hover .ar{transform:rotate(45deg)}
 
 <section class="band" id="problem"><div class="wrap">
  <div class="hd rv"><div><div class="kick" data-i="pk">المشكلة</div><h2 data-i="ph">تعدّد المحامين لا يعني حماية أكبر</h2><p class="lead" data-i="pl">كلما كبرت أعمالك تعددت عقودك ومكاتبك ومحاموك، وصار عليك أنت أن تربط بينهم جميعًا.</p></div><div class="emb"><img id="compass" src="assets/em-compass.webp" alt="" width="640" height="640" loading="lazy"></div></div>
+ <button class="more" type="button" aria-expanded="false"><span class="o" data-i="rmo">اقرأ المزيد</span><span class="c" data-i="rmc">عرض أقل</span><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button>
+ <div class="fold"><div class="fin">
  <div class="pains" id="pains"></div>
  <div class="dg rv">
   <div><h3 data-i="dh">من شبكة متشابكة، إلى خط واحد</h3><p data-i="dp">اليوم: أنت في المنتصف، تتواصل مع كل جهة بنفسك. مع وكيل أعمالك القانوني: قناة واحدة تتولى الباقي، وترفع لك ما يحتاج قرارك فقط.</p>
    <div class="seg" role="group" aria-label="مقارنة"><button id="bBefore" aria-pressed="true" data-i="d1">اليوم</button><button id="bAfter" aria-pressed="false" data-i="d2">مع وكيل أعمالك القانوني</button></div></div>
   <div class="fig" id="fig" role="img" aria-label="رسم يوضح انتقال التواصل من جهات متعددة إلى وكيل واحد"><svg id="net"></svg></div>
  </div>
+ </div></div>
 </div></section>
 
-<section class="band navy" id="services"><div class="wrap">
+<section class="band navy cpt" id="services"><div class="wrap">
  <div class="hd rv"><div><div class="kick" data-i="sk">ماذا أدير لك</div><h2 data-i="sh">كل ما يخص شؤونك القانونية، في يدٍ واحدة</h2><p class="lead" data-i="sl">أدير ملفاتك وأتابعها بنفسي، وأستعين بالمختصين حين يلزم، وأبقى أنا المسؤولة أمامك عن النتيجة الكاملة.</p></div><div class="emb"><img src="assets/em-shield.webp" alt="" width="640" height="640" loading="lazy"></div></div>
  <div class="svcs rv" id="svcs"></div>
+ <button class="more" type="button" aria-expanded="false"><span class="o" data-i="rmo">اقرأ المزيد</span><span class="c" data-i="rmc">عرض أقل</span><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button>
 </div></section>
 
 <section class="band" id="compare" style="padding-bottom:0"><div class="wrap rv">
  <div class="kick" data-i="ck">الفرق</div><h2 data-i="ch">مكاتب متعددة، أم وكيل واحد؟</h2>
- <div class="cmp" id="cmp"></div>
+ <button class="more" type="button" aria-expanded="false"><span class="o" data-i="rmcp">اعرض المقارنة</span><span class="c" data-i="rmc">عرض أقل</span><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button>
+ <div class="fold"><div class="fin"><div class="cmp" id="cmp"></div></div></div>
 </div></section>
 
-<section class="band" id="how"><div class="wrap">
+<section class="band cpt" id="how"><div class="wrap">
  <div class="hd rv"><div><div class="kick" data-i="hwk">كيف أعمل</div><h2 data-i="hwh">أربع خطوات، ثم تطمئن</h2></div><div class="emb" style="width:clamp(130px,12vw,180px)"><img id="hourglass" src="assets/em-hourglass.webp" alt="" width="640" height="640" loading="lazy"></div></div>
  <div class="steps" id="steps"><span class="bar" id="sbar"></span></div>
- <div class="sub rv" style="margin-top:72px" data-i="ak">لمن هذه الخدمة؟</div>
+ <button class="more" type="button" aria-expanded="false"><span class="o" data-i="rmo">اقرأ المزيد</span><span class="c" data-i="rmc">عرض أقل</span><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button>
+ <div class="fold"><div class="fin">
+ <div class="sub rv" style="margin-top:56px" data-i="ak">لمن هذه الخدمة؟</div>
  <div class="aud rv" id="aud"></div>
+ </div></div>
 </div></section>
 
 <section class="band navy" id="package"><div class="wrap pkg">
@@ -436,8 +464,9 @@ html[dir=rtl] .qc:hover .ar{transform:rotate(45deg)}
  <div class="card rv">
   <small data-i="cs">باقة وكيل الأعمال القانوني</small><h3 data-i="ct">إدارة قانونية متكاملة لأعمالك</h3>
   <div class="amt"><span data-i="from">الباقات تبدأ من</span><span class="price"><bdi>10,000</bdi><i class="sar" role="img" aria-label="ريال سعودي"></i></span></div>
-  <div class="incl" id="incl"></div>
-  <p class="excl" data-i="ex"><b>خارج الباقة:</b> القضايا التي تتجاوز مطالبتها 20,000 ريال أو تزيد على العدد المشمول تُسعَّر باتفاق مستقل، والرسوم الحكومية ورسوم الجهات والترجمة المعتمدة على العميل.</p>
+  <button class="more" type="button" aria-expanded="false"><span class="o" data-i="rmpk">ماذا تشمل الباقة؟</span><span class="c" data-i="rmc">عرض أقل</span><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button>
+  <div class="fold"><div class="fin"><div class="incl" id="incl"></div>
+  <p class="excl" data-i="ex"><b>خارج الباقة:</b> القضايا التي تتجاوز مطالبتها 20,000 ريال أو تزيد على العدد المشمول تُسعَّر باتفاق مستقل، والرسوم الحكومية ورسوم الجهات والترجمة المعتمدة على العميل.</p></div></div>
   <a href="#contact" class="btn btn-g" data-i="cta3">احجز جلسة تعارف لتحديد باقتك</a>
   <p class="pnote" data-i="pn">تُحدَّد الأتعاب النهائية بعد جلسة التعارف وفق نطاق العمل المتفق عليه.</p>
  </div>
@@ -449,13 +478,15 @@ html[dir=rtl] .qc:hover .ar{transform:rotate(45deg)}
   <div class="hd"><div><div class="kick" data-i="abk">عن بدور</div><h2 data-i="abh">محامية تفهم لغة الأعمال</h2></div><div class="emb" style="width:clamp(100px,9vw,140px)"><img src="assets/em-column.webp" alt="" width="640" height="640" loading="lazy"></div></div>
   <div class="bio" style="margin-top:22px">
    <p data-i="b1">بدور آل أحمد، محامية مرخّصة من وزارة العدل، ومستشارة قانونية وقائدة حوكمة وفق معيار ISO&nbsp;37000، بخبرة تتجاوز تسع سنوات في المجالات القانونية وحوكمة الشركات وأنظمة هيئة السوق المالية ولوائحها.</p>
-   <p data-i="b2">عملت في إدارة الحوكمة والمخاطر والالتزام لدى عدد من الشركات، وقدّمت خدماتها الاستشارية لجهات حكومية وخاصة، وشاركت في التمثيل القضائي. وكان لها دور في إدراج شركات مساهمة من خلال الإشراف على متطلبات الحوكمة والامتثال التنظيمي خلال مراحل الإدراج، وفي تطوير مؤشرات أداء لقياس كفاءة الحوكمة والامتثال.</p>
+   </div>
+  <button class="more" type="button" aria-expanded="false"><span class="o" data-i="rmo">اقرأ المزيد</span><span class="c" data-i="rmc">عرض أقل</span><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button>
+  <div class="fold"><div class="fin"><div class="bio"><p data-i="b2">عملت في إدارة الحوكمة والمخاطر والالتزام لدى عدد من الشركات، وقدّمت خدماتها الاستشارية لجهات حكومية وخاصة، وشاركت في التمثيل القضائي. وكان لها دور في إدراج شركات مساهمة من خلال الإشراف على متطلبات الحوكمة والامتثال التنظيمي خلال مراحل الإدراج، وفي تطوير مؤشرات أداء لقياس كفاءة الحوكمة والامتثال.</p>
    <p data-i="b3">تجمع بين الخبرة القانونية والتقنية، ولها مساهمات في التحول الرقمي للإدارات القانونية وإدارات الحوكمة، وهي اليوم الشريكة المؤسِّسة والرئيسة التنفيذية لشركة LexGov للمحاماة والاستشارات القانونية.</p>
   </div>
   <div class="sub" data-i="xk">الخبرات</div><ul class="tl" id="tl"></ul>
   <div class="sub" data-i="ek">المؤهلات والشهادات</div><div class="creds" id="creds"></div>
   <div class="sub" data-i="mk">العضويات</div><div class="mem" id="mem"></div>
-  <div class="sub" data-i="lk">اللغات</div><div class="mem"><span data-i="l1">العربية: اللغة الأم</span><span data-i="l2">الإنجليزية: إجادة مهنية</span></div>
+  <div class="sub" data-i="lk">اللغات</div><div class="mem"><span data-i="l1">العربية: اللغة الأم</span><span data-i="l2">الإنجليزية: إجادة مهنية</span></div></div></div>
  </div>
 </div></section>
 
@@ -571,7 +602,7 @@ const D={
  mem:[['الهيئة السعودية للمحامين','Saudi Bar Association'],['الجمعية السعودية للحوكمة','Saudi Governance Association'],['اللجنة القانونية الوطنية · اتحاد الغرف السعودية','National Legal Committee · Federation of Saudi Chambers']],
  size:[['اختر','Select'],['شركة واحدة','One company'],['من 2 إلى 5 شركات','2 to 5 companies'],['أكثر من 5 شركات','More than 5 companies'],['مجموعة عائلية','Family group'],['مستثمر أجنبي','Foreign investor']],
  chips:[['إدارة الملفات القانونية','Legal file management'],['العقود','Contracts'],['النزاعات والمطالبات','Disputes & claims'],['تأسيس شركة','Company formation'],['الحوكمة والامتثال','Governance & compliance'],['تمثيل في الاجتماعات','Meeting representation'],['متابعة لدى الجهات','Authority procedures']]};
-const EN={qgk:'Quick guide',qgh:'Pick what matters to you and jump straight to it',q1s:'point of contact',q1t:'Why one agent',q1d:'Instead of several lawyers and scattered files.',q2s:'services',q2t:'What I manage',q2d:'Contracts, cases, governance and company formation.',q3s:'steps',q3t:'How I work',q3d:'From the diagnostic session to periodic follow-up.',q4t:'Packages',q4d:'An all-inclusive monthly package with a clear scope.',q5s:'years',q5t:'About Budur',q5d:'Licensed lawyer and ISO&nbsp;37000 governance lead.',q6t:'In the media',q6d:'TV interview on the “Ya Hala” programme.',q7s:'WhatsApp',q7t:'Get in touch',q7d:'Request an introductory session by WhatsApp, phone or email.',mdk:'In the media',mdh:'Talking law, on air',mdl:'Media appearances that make regulations accessible to non-specialists — what every individual and business owner should know.',mdp:'“Ya Hala” programme',mdp2:'TV interview · “Ya Hala” programme',mdt:'Arrest-mandating crimes: where do they begin, and where do they end?',mdd:'A legal reading of the crimes that mandate detention, their limits, and the rights and procedures that follow.',mdw:'Watch on YouTube',name:'Budur Al Ahmad',n1:'Why one agent',n2:'What I manage',n3:'How I work',n4:'Packages',n5:'About',n6:'Contact',cta1:'Book an introductory session',cta2:'How it saves you time',
+const EN={rmcp:'Show the comparison',rmpk:'What’s included?',rmo:'Read more',rmc:'Show less',qgk:'Quick guide',qgh:'Pick what matters to you and jump straight to it',q1s:'point of contact',q1t:'Why one agent',q1d:'Instead of several lawyers and scattered files.',q2s:'services',q2t:'What I manage',q2d:'Contracts, cases, governance and company formation.',q3s:'steps',q3t:'How I work',q3d:'From the diagnostic session to periodic follow-up.',q4t:'Packages',q4d:'An all-inclusive monthly package with a clear scope.',q5s:'years',q5t:'About Budur',q5d:'Licensed lawyer and ISO&nbsp;37000 governance lead.',q6t:'In the media',q6d:'TV interview on the “Ya Hala” programme.',q7s:'WhatsApp',q7t:'Get in touch',q7d:'Request an introductory session by WhatsApp, phone or email.',mdk:'In the media',mdh:'Talking law, on air',mdl:'Media appearances that make regulations accessible to non-specialists — what every individual and business owner should know.',mdp:'“Ya Hala” programme',mdp2:'TV interview · “Ya Hala” programme',mdt:'Arrest-mandating crimes: where do they begin, and where do they end?',mdd:'A legal reading of the crimes that mandate detention, their limits, and the rights and procedures that follow.',mdw:'Watch on YouTube',name:'Budur Al Ahmad',n1:'Why one agent',n2:'What I manage',n3:'How I work',n4:'Packages',n5:'About',n6:'Contact',cta1:'Book an introductory session',cta2:'How it saves you time',
  hk:'Legal business agent',h1:'One legal business agent,<br><em>for every legal matter</em>',hl:'Instead of retaining several firms with a different lawyer for each case, I manage your legal files and business dealings on your behalf: I coordinate with lawyers and authorities, prevent risks before they arise, and represent you in your meetings, so you can focus on leading your business.',
  xp1:'Over',xp2:'years of experience',from:'Packages from',t1:'Licensed lawyer · Licence <bdi>462363</bdi>',t2:'Full confidentiality and independence',t3:'Member, Saudi Governance Association',role:'Lawyer and legal business agent',
  pk:'The problem',ph:'More lawyers is not more protection',pl:'As your business grows, so do your contracts, firms and lawyers, and you end up being the one who connects them all.',
@@ -654,6 +685,12 @@ addEventListener('scroll',()=>requestAnimationFrame(onE),{passive:true});
 addEventListener('scroll',onS,{passive:true});onS();onE();
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12,rootMargin:'0px 0px -40px'});
 $$('.rv').forEach(el=>io.observe(el));
+$$('.more').forEach(b=>{const sec=b.closest('section'),fs=[...sec.querySelectorAll('.fold')];fs.forEach(f=>f.inert=true);
+ b.addEventListener('click',()=>{const o=!sec.classList.contains('x');sec.classList.toggle('x',o);b.setAttribute('aria-expanded',o);
+  fs.forEach(f=>{f.inert=!o;if(o)f.querySelectorAll('.rv').forEach(e=>e.classList.add('in'))});
+  if(!o){const t=sec.getBoundingClientRect().top;if(t<0)go(sec)}
+  setTimeout(()=>{try{lenis&&lenis.resize()}catch(e){}},750)})});
+
 // ---------- form ----------
 const f=$('#form');
 f.addEventListener('submit',e=>{e.preventDefault();let m='';
