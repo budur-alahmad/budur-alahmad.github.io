@@ -315,6 +315,39 @@ html[dir=rtl] .mv-pl svg{transform:none}
 html[dir=rtl] .mv-yt svg{transform:scaleX(-1)}
 @media(max-width:860px){.mv{grid-template-columns:1fr}.mv-fr{outline-offset:6px}}
 @media(prefers-reduced-motion:reduce){.mv-pl i{animation:none}}
+
+/* quick-guide cards */
+.qg{padding:clamp(48px,6vw,84px) max(5vw,20px) clamp(56px,7vw,96px);border-bottom:1px solid var(--line)}
+.qg .kick{margin-bottom:10px}
+.qg h2{font:500 clamp(26px,3vw,38px)/1.3 var(--ser);margin:0 0 clamp(22px,3vw,36px)}
+.qgr{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(12px,1.4vw,18px)}
+.qc{position:relative;overflow:hidden;isolation:isolate;display:flex;flex-direction:column;min-height:212px;padding:22px 22px 18px;background:#fff;border:1px solid var(--line);border-radius:3px;color:var(--ink);text-decoration:none;transition:transform .45s cubic-bezier(.2,.7,.2,1),box-shadow .45s,border-color .45s;-webkit-tap-highlight-color:transparent}
+.qc::before{content:"";position:absolute;inset:0 0 auto;height:2px;background:linear-gradient(90deg,transparent,var(--gold),transparent);transform:scaleX(.25);opacity:.6;transition:transform .6s,opacity .6s}
+.qc:hover,.qc:focus-visible{transform:translateY(-4px);box-shadow:0 22px 44px -26px rgba(14,24,40,.45);border-color:rgba(201,165,92,.6)}
+.qc:hover::before,.qc:focus-visible::before{transform:scaleX(1);opacity:1}
+.qc:active{transform:scale(.98)}
+.qc .mk{position:absolute;z-index:-1;inset-inline-end:-26px;bottom:-30px;width:132px;height:auto;opacity:.16;filter:grayscale(.2);transition:transform 1s cubic-bezier(.2,.7,.2,1),opacity .6s}
+.qc:hover .mk{transform:rotate(-8deg) scale(1.08);opacity:.3}
+.qc .sg{display:flex;white-space:nowrap;padding-inline-end:38px;align-items:baseline;gap:8px;font:500 clamp(40px,4vw,54px)/1 var(--ser);color:var(--gold3);font-variant-numeric:lining-nums tabular-nums}
+.qc .sg small{font:500 14px/1.3 var(--ui);color:var(--mute)}
+.qc .sg .sar{font-size:.62em;color:var(--gold)}
+.qc .sg.tx{font-size:clamp(28px,2.6vw,34px)}
+.qc .sg svg{width:46px;height:46px}
+.qc h3{font:500 19px/1.35 var(--ui);margin:auto 0 4px;padding-top:22px}
+.qc p{margin:0;font-size:14.5px;line-height:1.6;color:var(--mute)}
+.qc .ar{position:absolute;top:20px;inset-inline-end:20px;width:30px;height:30px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;transition:background .4s,border-color .4s,transform .4s}
+.qc .ar svg{width:13px;height:13px;stroke:var(--gold3);fill:none;stroke-width:2}
+html[dir=rtl] .qc .ar svg{transform:scaleX(-1)}
+.qc:hover .ar{background:var(--gold);border-color:var(--gold);transform:rotate(-45deg)}
+html[dir=rtl] .qc:hover .ar{transform:rotate(45deg)}
+.qc:hover .ar svg{stroke:var(--navy)}
+.qc.dk{background:var(--navy);border-color:var(--navy);color:#ece6da}
+.qc.dk .sg{color:var(--gold2)}.qc.dk p,.qc.dk .sg small{color:#a3aab6}.qc.dk .ar{border-color:var(--lined)}.qc.dk .ar svg{stroke:var(--gold)}.qc.dk .mk{opacity:.22}
+.qc.w2{grid-column:span 2}
+.qc.w2 .mk{width:170px}
+@media(max-width:980px){.qgr{grid-template-columns:repeat(2,minmax(0,1fr))}.qc.w2{grid-column:1/-1}}
+@media(max-width:560px){.qgr{gap:10px}.qc{min-height:176px;padding:16px 15px 14px}.qc .sg{font-size:38px}.qc .sg.tx{font-size:25px}.qc .sg small{font-size:12.5px}.qc h3{font-size:16.5px;padding-top:16px}.qc p{font-size:13px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.qc .ar{top:14px;width:26px;height:26px}.qc .mk{width:100px;inset-inline-end:-22px;bottom:-24px}.qc .sg svg{width:36px;height:36px}.qc .sg{padding-inline-end:30px}.qc.dk:not(.w2) .sg{font-size:25px;padding-top:4px;padding-inline-end:36px}}
+@media(hover:none){.qc:hover{transform:none;box-shadow:none}}
 </style>
 </head>
 <body>
@@ -357,6 +390,19 @@ html[dir=rtl] .mv-yt svg{transform:scaleX(-1)}
   </div>
  </div>
 </section>
+
+<section class="qg" id="guide" aria-labelledby="qgh"><div class="wrap">
+ <div class="kick" data-i="qgk">دليل سريع</div><h2 id="qgh" data-i="qgh">اختر ما يهمّك، وانتقل إليه مباشرة</h2>
+ <div class="qgr">
+ <a class="qc rv" href="#problem"><img class="mk" src="assets/em-compass.webp" alt="" width="640" height="640" loading="lazy"><span class="ar"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><div class="sg">1<small data-i="q1s">جهة لكل ملفاتك</small></div><h3 data-i="q1t">لماذا وكيل واحد</h3><p data-i="q1d">بدل تعدّد المحامين وتشتّت الملفات.</p></a>
+ <a class="qc rv" href="#services"><img class="mk" src="assets/em-shield.webp" alt="" width="640" height="640" loading="lazy"><span class="ar"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><div class="sg"><span id="qsv">8</span><small data-i="q2s">خدمات</small></div><h3 data-i="q2t">ماذا أدير لك</h3><p data-i="q2d">عقود، قضايا، حوكمة، وتأسيس شركات.</p></a>
+ <a class="qc rv" href="#how"><img class="mk" src="assets/em-hourglass.webp" alt="" width="640" height="640" loading="lazy"><span class="ar"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><div class="sg">4<small data-i="q3s">خطوات</small></div><h3 data-i="q3t">كيف أعمل</h3><p data-i="q3d">من جلسة التشخيص حتى المتابعة الدورية.</p></a>
+ <a class="qc rv dk" href="#package"><img class="mk" src="assets/em-seal.webp" alt="" width="640" height="640" loading="lazy"><span class="ar"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><div class="sg">10,000<span class="sar">⃁</span></div><h3 data-i="q4t">الباقات</h3><p data-i="q4d">باقة شهرية شاملة بنطاق واضح.</p></a>
+ <a class="qc rv" href="#about"><img class="mk" src="assets/em-column.webp" alt="" width="640" height="640" loading="lazy"><span class="ar"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><div class="sg"><bdi dir="ltr">9+</bdi><small data-i="q5s">سنوات</small></div><h3 data-i="q5t">عن بدور</h3><p data-i="q5d">محامية مرخّصة وقائدة حوكمة ISO&nbsp;37000.</p></a>
+ <a class="qc rv" href="#media"><span class="ar"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><div class="sg"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="22" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M19 15l15 9-15 9z" fill="currentColor"/></svg></div><h3 data-i="q6t">في الإعلام</h3><p data-i="q6d">مقابلة تلفزيونية في برنامج «يا هلا».</p></a>
+ <a class="qc rv dk w2 tx" href="#contact"><img class="mk" src="assets/em-book.webp" alt="" width="640" height="640" loading="lazy"><span class="ar"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><div class="sg tx"><span data-i="q7s">واتساب</span></div><h3 data-i="q7t">تواصل معي</h3><p data-i="q7d">اطلب جلسة تعارف عبر واتساب أو الاتصال أو البريد.</p></a>
+ </div>
+</div></section>
 
 <section class="band" id="problem"><div class="wrap">
  <div class="hd rv"><div><div class="kick" data-i="pk">المشكلة</div><h2 data-i="ph">تعدّد المحامين لا يعني حماية أكبر</h2><p class="lead" data-i="pl">كلما كبرت أعمالك تعددت عقودك ومكاتبك ومحاموك، وصار عليك أنت أن تربط بينهم جميعًا.</p></div><div class="emb"><img id="compass" src="assets/em-compass.webp" alt="" width="640" height="640" loading="lazy"></div></div>
@@ -525,7 +571,7 @@ const D={
  mem:[['الهيئة السعودية للمحامين','Saudi Bar Association'],['الجمعية السعودية للحوكمة','Saudi Governance Association'],['اللجنة القانونية الوطنية · اتحاد الغرف السعودية','National Legal Committee · Federation of Saudi Chambers']],
  size:[['اختر','Select'],['شركة واحدة','One company'],['من 2 إلى 5 شركات','2 to 5 companies'],['أكثر من 5 شركات','More than 5 companies'],['مجموعة عائلية','Family group'],['مستثمر أجنبي','Foreign investor']],
  chips:[['إدارة الملفات القانونية','Legal file management'],['العقود','Contracts'],['النزاعات والمطالبات','Disputes & claims'],['تأسيس شركة','Company formation'],['الحوكمة والامتثال','Governance & compliance'],['تمثيل في الاجتماعات','Meeting representation'],['متابعة لدى الجهات','Authority procedures']]};
-const EN={mdk:'In the media',mdh:'Talking law, on air',mdl:'Media appearances that make regulations accessible to non-specialists — what every individual and business owner should know.',mdp:'“Ya Hala” programme',mdp2:'TV interview · “Ya Hala” programme',mdt:'Arrest-mandating crimes: where do they begin, and where do they end?',mdd:'A legal reading of the crimes that mandate detention, their limits, and the rights and procedures that follow.',mdw:'Watch on YouTube',name:'Budur Al Ahmad',n1:'Why one agent',n2:'What I manage',n3:'How I work',n4:'Packages',n5:'About',n6:'Contact',cta1:'Book an introductory session',cta2:'How it saves you time',
+const EN={qgk:'Quick guide',qgh:'Pick what matters to you and jump straight to it',q1s:'point of contact',q1t:'Why one agent',q1d:'Instead of several lawyers and scattered files.',q2s:'services',q2t:'What I manage',q2d:'Contracts, cases, governance and company formation.',q3s:'steps',q3t:'How I work',q3d:'From the diagnostic session to periodic follow-up.',q4t:'Packages',q4d:'An all-inclusive monthly package with a clear scope.',q5s:'years',q5t:'About Budur',q5d:'Licensed lawyer and ISO&nbsp;37000 governance lead.',q6t:'In the media',q6d:'TV interview on the “Ya Hala” programme.',q7s:'WhatsApp',q7t:'Get in touch',q7d:'Request an introductory session by WhatsApp, phone or email.',mdk:'In the media',mdh:'Talking law, on air',mdl:'Media appearances that make regulations accessible to non-specialists — what every individual and business owner should know.',mdp:'“Ya Hala” programme',mdp2:'TV interview · “Ya Hala” programme',mdt:'Arrest-mandating crimes: where do they begin, and where do they end?',mdd:'A legal reading of the crimes that mandate detention, their limits, and the rights and procedures that follow.',mdw:'Watch on YouTube',name:'Budur Al Ahmad',n1:'Why one agent',n2:'What I manage',n3:'How I work',n4:'Packages',n5:'About',n6:'Contact',cta1:'Book an introductory session',cta2:'How it saves you time',
  hk:'Legal business agent',h1:'One legal business agent,<br><em>for every legal matter</em>',hl:'Instead of retaining several firms with a different lawyer for each case, I manage your legal files and business dealings on your behalf: I coordinate with lawyers and authorities, prevent risks before they arise, and represent you in your meetings, so you can focus on leading your business.',
  xp1:'Over',xp2:'years of experience',from:'Packages from',t1:'Licensed lawyer · Licence <bdi>462363</bdi>',t2:'Full confidentiality and independence',t3:'Member, Saudi Governance Association',role:'Lawyer and legal business agent',
  pk:'The problem',ph:'More lawyers is not more protection',pl:'As your business grows, so do your contracts, firms and lawyers, and you end up being the one who connects them all.',
@@ -547,7 +593,7 @@ const AR={};
 // ---------- render ----------
 const render=()=>{
  $('#pains').innerHTML=D.pains.map((p,i)=>`<div class="pain rv in"><i>0${i+1}</i><h3>${T(p[0],p[1])}</h3><p>${T(p[2],p[3])}</p></div>`).join('');
- let fc=0;$('#svcs').innerHTML=D.svcs.map(s=>s[5]?`<div class="svc feat${fc++%2?' alt':''}"><img class="fi" src="assets/em-${s[0]}.webp" alt="" width="640" height="640" loading="lazy"><div><h3>${T(s[1],s[2])}</h3><p>${T(s[3],s[4])}</p><ul>${[0,2,4,6].map(i=>`<li>${T(s[5][i],s[5][i+1])}</li>`).join('')}</ul></div></div>`:`<div class="svc">${svg(s[0])}<div><h3>${T(s[1],s[2])}</h3><p>${T(s[3],s[4])}</p></div></div>`).join('');
+ {const q=document.getElementById('qsv');if(q)q.textContent=D.svcs.length}let fc=0;$('#svcs').innerHTML=D.svcs.map(s=>s[5]?`<div class="svc feat${fc++%2?' alt':''}"><img class="fi" src="assets/em-${s[0]}.webp" alt="" width="640" height="640" loading="lazy"><div><h3>${T(s[1],s[2])}</h3><p>${T(s[3],s[4])}</p><ul>${[0,2,4,6].map(i=>`<li>${T(s[5][i],s[5][i+1])}</li>`).join('')}</ul></div></div>`:`<div class="svc">${svg(s[0])}<div><h3>${T(s[1],s[2])}</h3><p>${T(s[3],s[4])}</p></div></div>`).join('');
  $('#cmp').innerHTML=D.cmp.map((r,i)=>`<div class="row"><div>${T(r[0],r[1])}</div><div${i?' class="x"':''}>${T(r[2],r[3])}</div><div${i?' class="v"':''}>${T(r[4],r[5])}</div></div>`).join('');
  $('#steps').innerHTML='<span class="bar" id="sbar"></span>'+D.steps.map((s,i)=>`<div class="st rv in"><i>${T('أبجد'[i],i+1)}</i><h3>${T(s[0],s[1])}</h3><p>${T(s[2],s[3])}</p></div>`).join('');
  $('#aud').innerHTML=D.aud.map(a=>`<div><b>${T(a[0],a[1])}</b><span>${T(a[2],a[3])}</span></div>`).join('');
