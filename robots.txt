@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://budur-alahmad.github.io/sitemap.xml
