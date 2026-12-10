@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://budur-alahmad.github.io/sitemap.xml
+Sitemap: https://budur-alahmad.com/sitemap.xml
