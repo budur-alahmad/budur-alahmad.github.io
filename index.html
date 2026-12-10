@@ -287,6 +287,34 @@ html[dir=rtl] .pl{--off:102%}
  .pl-btn{font-size:0;width:46px;padding:0;justify-content:center}.pl-btn i{font-size:13px}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.up,.rv{opacity:1;transform:none}.fig .gl{stroke-dashoffset:0}}
+
+/* media */
+.media{background:var(--paper);border-top:1px solid var(--line)}
+.mv{position:relative;margin-top:clamp(34px,4vw,54px);display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:clamp(24px,4vw,60px);align-items:center}
+.mv-fr{position:relative;aspect-ratio:16/9;background:var(--navy);overflow:hidden;border-radius:2px;box-shadow:0 30px 70px -30px rgba(14,24,40,.55);outline:1px solid rgba(201,165,92,.35);outline-offset:10px}
+.mv-fr img,.mv-fr iframe{position:absolute;inset:0;width:100%;height:100%;border:0;object-fit:cover}
+.mv-fr img{transition:transform 1.2s cubic-bezier(.2,.7,.2,1),filter .6s;filter:saturate(.85)}
+.mv-fr::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(14,24,40,.75),rgba(14,24,40,.05) 55%);pointer-events:none;transition:opacity .4s}
+.mv-fr.on::after{opacity:0}
+.mv-pl{position:absolute;inset:0;z-index:2;display:grid;place-items:center;background:none;border:0;cursor:pointer;color:var(--navy)}
+.mv-pl i{width:clamp(66px,7vw,88px);aspect-ratio:1;border-radius:50%;background:var(--gold);display:grid;place-items:center;box-shadow:0 0 0 0 rgba(201,165,92,.5);animation:mvp 2.6s infinite;transition:transform .35s,background .35s}
+.mv-pl svg{width:34%;fill:currentColor;margin-inline-start:8%}
+html[dir=rtl] .mv-pl svg{transform:none}
+.mv-pl:hover i{transform:scale(1.08);background:var(--gold2)}
+.mv-fr:hover img{transform:scale(1.04);filter:saturate(1)}
+@keyframes mvp{70%{box-shadow:0 0 0 22px rgba(201,165,92,0)}100%{box-shadow:0 0 0 0 rgba(201,165,92,0)}}
+.mv-tag{position:absolute;z-index:2;bottom:16px;inset-inline-start:18px;font:500 13px var(--ui);color:var(--gold2);letter-spacing:.04em;pointer-events:none}
+.mv-fr.on .mv-tag{display:none}
+.mv-tx .prog{display:inline-flex;align-items:center;gap:10px;font:500 14px var(--ui);color:var(--gold3)}
+.mv-tx .prog::before{content:"";width:26px;height:1px;background:var(--gold)}
+.mv-tx h3{font:500 clamp(26px,2.6vw,36px)/1.35 var(--ser);margin:14px 0 12px;color:var(--ink)}
+.mv-tx p{color:var(--mute);margin:0 0 22px}
+.mv-yt{display:inline-flex;align-items:center;gap:9px;color:var(--ink);font:500 15px var(--ui);text-decoration:none;border-bottom:1px solid var(--gold);padding-bottom:3px}
+.mv-yt:hover{color:var(--gold3)}
+.mv-yt svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8}
+html[dir=rtl] .mv-yt svg{transform:scaleX(-1)}
+@media(max-width:860px){.mv{grid-template-columns:1fr}.mv-fr{outline-offset:6px}}
+@media(prefers-reduced-motion:reduce){.mv-pl i{animation:none}}
 </style>
 </head>
 <body>
@@ -385,6 +413,23 @@ html[dir=rtl] .pl{--off:102%}
  </div>
 </div></section>
 
+<section class="band media" id="media"><div class="wrap">
+ <div class="hd rv"><div><div class="kick" data-i="mdk">في الإعلام</div><h2 data-i="mdh">حديثٌ عن القانون، على الهواء</h2><p class="lead" data-i="mdl">مشاركات إعلامية تبسّط فيها الأنظمة لغير المختصين، وتوضح ما يحتاج كل فرد وصاحب منشأة أن يعرفه.</p></div></div>
+ <div class="mv rv">
+  <div class="mv-fr" id="mvf" data-v="Qcy1Qg-C0-c">
+   <img src="https://i.ytimg.com/vi/Qcy1Qg-C0-c/maxresdefault.jpg" onerror="if(this.dataset.f){this.style.visibility='hidden'}else{this.dataset.f=1;this.src='https://i.ytimg.com/vi/Qcy1Qg-C0-c/hqdefault.jpg'}" alt="" width="1280" height="720" loading="lazy" referrerpolicy="no-referrer">
+   <button class="mv-pl" id="mvp" type="button" aria-label="تشغيل المقابلة"><i><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg></i></button>
+   <span class="mv-tag" data-i="mdp">برنامج «يا هلا»</span>
+  </div>
+  <div class="mv-tx">
+   <span class="prog" data-i="mdp2">مقابلة تلفزيونية · برنامج «يا هلا»</span>
+   <h3 data-i="mdt">الجرائم الموجبة للتوقيف.. أين تبدأ وأين تنتهي؟</h3>
+   <p data-i="mdd">قراءة قانونية في الجرائم الموجبة للتوقيف وحدودها، وما يترتب عليها من حقوق وإجراءات.</p>
+   <a class="mv-yt" href="https://www.youtube.com/watch?v=Qcy1Qg-C0-c" target="_blank" rel="noopener"><span data-i="mdw">شاهد على YouTube</span><svg viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
+  </div>
+ </div>
+</div></section>
+
 <section class="band navy" id="contact"><div class="wrap ct">
  <div class="rv">
   <div class="emb ct-art"><img src="assets/em-book.webp" alt="" width="640" height="640" loading="lazy"></div>
@@ -480,7 +525,7 @@ const D={
  mem:[['الهيئة السعودية للمحامين','Saudi Bar Association'],['الجمعية السعودية للحوكمة','Saudi Governance Association'],['اللجنة القانونية الوطنية · اتحاد الغرف السعودية','National Legal Committee · Federation of Saudi Chambers']],
  size:[['اختر','Select'],['شركة واحدة','One company'],['من 2 إلى 5 شركات','2 to 5 companies'],['أكثر من 5 شركات','More than 5 companies'],['مجموعة عائلية','Family group'],['مستثمر أجنبي','Foreign investor']],
  chips:[['إدارة الملفات القانونية','Legal file management'],['العقود','Contracts'],['النزاعات والمطالبات','Disputes & claims'],['تأسيس شركة','Company formation'],['الحوكمة والامتثال','Governance & compliance'],['تمثيل في الاجتماعات','Meeting representation'],['متابعة لدى الجهات','Authority procedures']]};
-const EN={name:'Budur Al Ahmad',n1:'Why one agent',n2:'What I manage',n3:'How I work',n4:'Packages',n5:'About',n6:'Contact',cta1:'Book an introductory session',cta2:'How it saves you time',
+const EN={mdk:'In the media',mdh:'Talking law, on air',mdl:'Media appearances that make regulations accessible to non-specialists — what every individual and business owner should know.',mdp:'“Ya Hala” programme',mdp2:'TV interview · “Ya Hala” programme',mdt:'Arrest-mandating crimes: where do they begin, and where do they end?',mdd:'A legal reading of the crimes that mandate detention, their limits, and the rights and procedures that follow.',mdw:'Watch on YouTube',name:'Budur Al Ahmad',n1:'Why one agent',n2:'What I manage',n3:'How I work',n4:'Packages',n5:'About',n6:'Contact',cta1:'Book an introductory session',cta2:'How it saves you time',
  hk:'Legal business agent',h1:'One legal business agent,<br><em>for every legal matter</em>',hl:'Instead of retaining several firms with a different lawyer for each case, I manage your legal files and business dealings on your behalf: I coordinate with lawyers and authorities, prevent risks before they arise, and represent you in your meetings, so you can focus on leading your business.',
  xp1:'Over',xp2:'years of experience',from:'Packages from',t1:'Licensed lawyer · Licence <bdi>462363</bdi>',t2:'Full confidentiality and independence',t3:'Member, Saudi Governance Association',role:'Lawyer and legal business agent',
  pk:'The problem',ph:'More lawyers is not more protection',pl:'As your business grows, so do your contracts, firms and lawyers, and you end up being the one who connects them all.',
@@ -587,6 +632,13 @@ let start='ar';try{start=localStorage.getItem('bd-lang')||'ar'}catch(e){}
 if(location.hash==='#en')start='en';
 setLang(start);
 }
+
+(()=>{const f=document.getElementById('mvf'),b=document.getElementById('mvp');if(!f||!b)return;
+ b.addEventListener('click',()=>{const v=f.dataset.v,i=document.createElement('iframe');
+  i.src='https://www.youtube-nocookie.com/embed/'+v+'?autoplay=1&rel=0&modestbranding=1&playsinline=1';
+  i.title=document.documentElement.lang==='ar'?'مقابلة: الجرائم الموجبة للتوقيف':'Interview: arrest-mandating crimes';
+  i.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';i.allowFullscreen=true;i.referrerPolicy='strict-origin-when-cross-origin';
+  f.querySelector('img')?.remove();b.remove();f.classList.add('on');f.appendChild(i);i.focus()});})();
 </script>
 </body>
 </html>
